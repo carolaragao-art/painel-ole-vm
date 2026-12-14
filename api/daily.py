@@ -17,10 +17,41 @@ import os
 import smtplib
 import ssl
 import traceback
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.mime.text import MIMEText
 
 FORTALEZA = timezone(timedelta(hours=-3))
+
+# Regra da Carol (14/12/2026): e-mails só em DIA ÚTIL — nada em sábado, domingo ou feriado.
+# Fixos: nacionais + Ceará (19/03 São José, 25/03 Data Magna) + Fortaleza (15/08 N. Sra. da Assunção).
+FERIADOS_FIXOS = {(1, 1), (4, 21), (5, 1), (9, 7), (10, 12), (11, 2), (11, 15), (11, 20),
+                  (12, 25), (3, 19), (3, 25), (8, 15)}
+
+
+def _pascoa(ano):
+    a = ano % 19
+    b, c = divmod(ano, 100)
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mes, dia = divmod(h + l - 7 * m + 114, 31)
+    return date(ano, mes, dia + 1)
+
+
+def dia_util(d):
+    """False em sábado, domingo, feriado fixo, segunda/terça de Carnaval,
+    Sexta-feira Santa e Corpus Christi."""
+    if d.weekday() >= 5 or (d.month, d.day) in FERIADOS_FIXOS:
+        return False
+    p = _pascoa(d.year)
+    moveis = {p - timedelta(days=48), p - timedelta(days=47),
+              p - timedelta(days=2), p + timedelta(days=60)}
+    return d not in moveis
+
 # Daily pausada pela Carol em 09/11/2026. Para religar: True aqui + cron
 # {"path": "/api/daily", "schedule": "30 10 * * *"} de volta no vercel.json.
 DAILY_ATIVA = False
@@ -344,6 +375,11 @@ class handler(BaseHTTPRequestHandler):
 
             hoje = datetime.now(FORTALEZA).date()
             saida = {"hoje": hoje.isoformat(), "modo": self.MODO, "dry": dry, "envios": []}
+
+            # Só envia em dia útil; a prévia (dry=1) continua funcionando em qualquer dia.
+            if not dry and not dia_util(hoje):
+                saida["pulada"] = "fim de semana ou feriado"
+                return self.responder(200, saida)
 
             if self.MODO == "daily" and not DAILY_ATIVA:
                 return self.responder(200, {"modo": "daily", "desativada": True, "envios": []})
