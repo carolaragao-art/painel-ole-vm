@@ -306,6 +306,10 @@
   .sub-tab:hover { color: var(--navy); background: #eef2f7; }
   .sub-tab.active { background: #eef2f7; color: var(--navy); border-color: #cbd5e1; }
   .nav-tab:hover:not(.active) { border-color: var(--navy); color: var(--navy); }
+  /* link para fora do painel (abre em nova aba) */
+  a.nav-tab { text-decoration: none; }
+  a.nav-tab:hover { border-color: var(--navy); color: var(--navy); }
+  .nt-sai { width: 12px; height: 12px; opacity: .55; margin-left: -2px; }
   .tab-section { display: none; }
   .tab-section.active { display: block; }
 
@@ -989,6 +993,7 @@
     <div class="nav-tab" data-grupo="procs" onclick="abrirGrupo('procs')"><svg class="nt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2l9 5H3z"/></svg>Processos · Órgãos</div>
     <div class="nav-tab" data-grupo="cond" onclick="abrirGrupo('cond')"><svg class="nt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h11M3 12h7M3 19h14"/><circle cx="18" cy="5" r="2"/><circle cx="14" cy="12" r="2"/><circle cx="21" cy="19" r="2"/></svg>Projetos · Condomínio</div>
     <div class="nav-tab" data-grupo="forn" onclick="abrirGrupo('forn')"><svg class="nt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>Fornecedores · SIAC</div>
+    <a class="nav-tab" href="https://ario-analise-risco.netlify.app/" target="_blank" rel="noopener noreferrer" title="ARIO · Análise de Riscos e Oportunidades (abre em nova aba)"><svg class="nt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.4-3.1 7.9-8 9-4.9-1.1-8-4.6-8-9V6z"/><path d="M12 9v4"/><path d="M12 16.5h.01"/></svg>ARIO · Riscos<svg class="nt-sai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
   </div>
   <div class="nav-subs" id="nav-subs"></div>
 
