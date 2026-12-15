@@ -965,6 +965,74 @@
   .btn-cancel { background: #f1f5f9; color: #475569; border: none; border-radius: 8px; padding: 9px 20px; font-family: 'Poppins',sans-serif; font-size: 13px; cursor: pointer; }
   .btn-save   { background: #1e3a6e; color: #fff; border: none; border-radius: 8px; padding: 9px 20px; font-family: 'Poppins',sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
 
+  /* ══════════════════════════════════════════════════════════════════
+     CELULAR (até 900px) — 15/12/2026, a pedido da Carol (iPhone).
+     Nada aqui vale no computador: tudo está dentro do @media.
+     A tabela da sprint tem 11 colunas; em 400px de tela cada palavra
+     caía numa linha. No celular cada tarefa vira um cartão.
+     O corte é 900px de propósito: o iPhone deitado tem 874px de
+     largura, e com 820px a tela girada voltava à tabela apertada.
+     ══════════════════════════════════════════════════════════════════ */
+  @media (max-width: 900px) {
+    header { padding: 0 14px; height: 62px; }
+    .logo-text { font-size: 15px; }
+    .logo-sub  { font-size: 8.5px; letter-spacing: 1.2px; }
+    .mes-badge { padding: 4px 10px; font-size: 11px; }
+    main { padding: 16px 12px; }
+
+    /* navegação: botões menores, duas por linha */
+    .nav-tabs { gap: 5px; margin-bottom: 16px; }
+    .nav-tab  { padding: 7px 12px; font-size: 11.5px; gap: 6px; }
+    .nt-ico   { width: 14px; height: 14px; }
+
+    /* meta da semana e recados, um embaixo do outro */
+    .sp-meta-recados { grid-template-columns: 1fr !important; }
+
+    /* filtros: dois por linha, sem estourar a largura */
+    .sprint-filters { gap: 6px; }
+    .sprint-filter-sel { flex: 1 1 46%; min-width: 0; font-size: 12px; }
+
+    /* ── tabela da sprint vira cartão ── */
+    .sprint-table-wrap { background: transparent; box-shadow: none; overflow: visible; }
+    .sprint-table  { display: block; table-layout: auto; font-size: 13px; }
+    .sprint-table thead { display: none; }
+    .sprint-table tbody { display: block; }
+    .sprint-table tr {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 12px; box-shadow: var(--shadow);
+      padding: 12px; margin-bottom: 10px;
+    }
+    .sprint-table tr:hover td { background: transparent; }
+    .sprint-table td {
+      display: block; width: auto !important; min-width: 0;
+      padding: 0; border-bottom: none; vertical-align: top;
+    }
+    .sprint-table td[data-rot]::before {
+      content: attr(data-rot); display: block;
+      font-size: 9px; font-weight: 700; letter-spacing: .8px;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px;
+    }
+    .sprint-table td.sp-c-larga, .sprint-table td[colspan] { grid-column: 1 / -1; }
+    .sprint-table td.sp-c-tarefa .sp-titulo { font-size: 14.5px !important; line-height: 1.45 !important; }
+    .sprint-table td.sp-c-tarefa button { font-size: 18px !important; padding: 5px 8px !important; }
+    .sprint-table .sp-badge { font-size: 12px !important; }
+    /* 16px é o mínimo que o iPhone aceita sem dar zoom ao tocar no campo */
+    .sprint-table select, .sprint-table input, .sprint-table textarea { font-size: 16px !important; }
+    .sprint-table select, .sprint-table input[type="date"] { min-height: 36px; width: 100% !important; }
+    .sprint-table textarea {
+      min-height: 56px !important; max-height: none !important;
+      border: 1px solid var(--border) !important; background: var(--surface2) !important;
+    }
+
+    /* formulário de nova tarefa: um campo por linha */
+    .sprint-modal-box { padding: 16px; }
+    .sp-form-row, .sp-form-row.triple { grid-template-columns: 1fr !important; }
+    .sp-form-field input, .sp-form-field select, .sp-form-field textarea { font-size: 16px; }
+    .sp-form-actions { flex-wrap: wrap; }
+    .sp-form-actions button { flex: 1 1 45%; }
+  }
+
 </style>
 </head>
 <body>
@@ -2298,7 +2366,7 @@
     </div>
 
     <!-- Meta + Recados -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+    <div class="sp-meta-recados" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
       <div class="meta-semana-box">
         <div class="meta-semana-hd">🎯 Meta da semana</div>
         <div class="meta-semana-body">
@@ -4212,9 +4280,9 @@ function spRenderTasks() {
     const cump = spCumprimento(t);
     const ultimaObs = spUltimaObs(t);
     return`<tr>
-      <td>
+      <td class="sp-c-tarefa sp-c-larga">
         <div style="display:flex;align-items:flex-start;gap:6px">
-          <div style="flex:1;font-size:12.5px;line-height:1.5;font-weight:500;word-wrap:break-word;white-space:normal">${t.titulo}</div>
+          <div class="sp-titulo" style="flex:1;font-size:12.5px;line-height:1.5;font-weight:500;word-wrap:break-word;white-space:normal">${t.titulo}</div>
           <div style="display:flex;gap:3px;flex-shrink:0">
             <button onclick="spEditTask(${t._numId})" title="Editar tarefa" style="background:none;border:none;cursor:pointer;font-size:13px;padding:2px 5px;border-radius:4px;color:var(--text-muted);line-height:1" onmouseover="this.style.background='var(--surface2)';this.style.color='var(--navy)'" onmouseout="this.style.background='none';this.style.color='var(--text-muted)'">✏️</button>
             <button onclick="spCongelarTask(${t._numId})" title="Mover para Bloqueadas: sai da sprint e não conta no % de conclusão" style="background:none;border:none;cursor:pointer;font-size:13px;padding:2px 5px;border-radius:4px;color:var(--text-muted);line-height:1" onmouseover="this.style.background='#cffafe';this.style.color='#155e75'" onmouseout="this.style.background='none';this.style.color='var(--text-muted)'">🧊</button>
@@ -4222,26 +4290,26 @@ function spRenderTasks() {
           </div>
         </div>
       </td>
-      <td><div style="display:flex;align-items:center;gap:6px">
+      <td data-rot="Responsável"><div style="display:flex;align-items:center;gap:6px">
         <div class="av-mini" style="${eqAvStyle(t.resp)}">${eqInit(t.resp)}</div>
         <select class="sp-resp-select" onchange="spUpdateField(${t._numId},'resp',this.value);spRenderTasks()">
           ${eqNomes().concat(t.resp && eqNomes().indexOf(t.resp)===-1 ? [t.resp] : []).map(a=>`<option value="${a}"${t.resp===a?' selected':''}>${a}</option>`).join('')}
         </select>
       </div></td>
-      <td><span class="sp-badge badge-area ${st.cls}" style="font-size:10px">${st.label}</span></td>
-      <td>${ep?`<span style="display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:${ep.cor}22;color:${ep.cor}"><span style="width:5px;height:5px;border-radius:50%;background:${ep.cor};flex-shrink:0"></span>${ep.nome}</span>`:'<span style="font-size:11px;color:var(--text-muted)">—</span>'}</td>
-      <td><select class="sp-orgao-select" onchange="spUpdateField(${t._numId},'orgao',this.value)" style="font-size:10px;font-family:'Poppins',sans-serif;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);outline:none;width:100%">
+      <td data-rot="Setor"><span class="sp-badge badge-area ${st.cls}" style="font-size:10px">${st.label}</span></td>
+      <td data-rot="Projeto" class="sp-c-larga">${ep?`<span style="display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:${ep.cor}22;color:${ep.cor}"><span style="width:5px;height:5px;border-radius:50%;background:${ep.cor};flex-shrink:0"></span>${ep.nome}</span>`:'<span style="font-size:11px;color:var(--text-muted)">—</span>'}</td>
+      <td data-rot="Órgão"><select class="sp-orgao-select" onchange="spUpdateField(${t._numId},'orgao',this.value)" style="font-size:10px;font-family:'Poppins',sans-serif;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);outline:none;width:100%">
         ${orgaos.map(o=>`<option value="${o}"${(t.orgao||'')===o?' selected':''}>${o||'—'}</option>`).join('')}
       </select></td>
-      <td><select class="sp-badge ${spPCls(t.prio)}" onchange="spUpdateField(${t._numId},'prio',this.value)" style="border:none;font-family:'Poppins',sans-serif;cursor:pointer;font-size:10px;font-weight:700">${SP_PRIOS.map(p=>`<option value="${p.key}"${t.prio===p.key?' selected':''}>${p.label}</option>`).join('')}</select></td>
-      <td><select class="sp-badge ${spSCls(t.status)}" onchange="spUpdateField(${t._numId},'status',this.value)" style="border:none;font-family:'Poppins',sans-serif;cursor:pointer;font-size:10px;font-weight:700">${SP_STATUSES.map(s=>`<option value="${s.key}"${t.status===s.key?' selected':''}>${s.label}</option>`).join('')}</select></td>
-      <td><input type="date" value="${t.prazo||''}" onchange="spUpdateField(${t._numId},'prazo',this.value);spRenderTasks()" style="font-size:10px;font-family:'Poppins',sans-serif;padding:3px 4px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);outline:none;width:100%"></td>
-      <td><input type="date" value="${t.prazoRealizado||''}" onchange="spUpdateField(${t._numId},'prazoRealizado',this.value);spRenderTasks()" style="font-size:10px;font-family:'Poppins',sans-serif;padding:3px 4px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);outline:none;width:100%"></td>
-      <td><span class="sp-badge ${cump.cls}" style="font-size:10px">${cump.label}</span></td>
+      <td data-rot="Prioridade"><select class="sp-badge ${spPCls(t.prio)}" onchange="spUpdateField(${t._numId},'prio',this.value)" style="border:none;font-family:'Poppins',sans-serif;cursor:pointer;font-size:10px;font-weight:700">${SP_PRIOS.map(p=>`<option value="${p.key}"${t.prio===p.key?' selected':''}>${p.label}</option>`).join('')}</select></td>
+      <td data-rot="Status"><select class="sp-badge ${spSCls(t.status)}" onchange="spUpdateField(${t._numId},'status',this.value)" style="border:none;font-family:'Poppins',sans-serif;cursor:pointer;font-size:10px;font-weight:700">${SP_STATUSES.map(s=>`<option value="${s.key}"${t.status===s.key?' selected':''}>${s.label}</option>`).join('')}</select></td>
+      <td data-rot="Prazo prev."><input type="date" value="${t.prazo||''}" onchange="spUpdateField(${t._numId},'prazo',this.value);spRenderTasks()" style="font-size:10px;font-family:'Poppins',sans-serif;padding:3px 4px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);outline:none;width:100%"></td>
+      <td data-rot="Prazo real."><input type="date" value="${t.prazoRealizado||''}" onchange="spUpdateField(${t._numId},'prazoRealizado',this.value);spRenderTasks()" style="font-size:10px;font-family:'Poppins',sans-serif;padding:3px 4px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);outline:none;width:100%"></td>
+      <td data-rot="Cumprimento"><span class="sp-badge ${cump.cls}" style="font-size:10px">${cump.label}</span></td>
       <!-- [v10] Campo de observação editável — sincroniza com o histórico do Kanban -->
       <!-- onblur dispara spAdicionarObsSprint() que adiciona ao mesmo historicoObs lido pela aba Kanban -->
       <!-- Clique no 💬 abre o modal completo de observações (mesmo do Kanban) -->
-      <td style="position:relative">
+      <td data-rot="Última obs." class="sp-c-larga" style="position:relative">
         <div style="display:flex;align-items:flex-start;gap:4px">
           <textarea
             id="sp-obs-${t._numId}"
